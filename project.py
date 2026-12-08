@@ -1,7 +1,18 @@
 ##Premier League Matchup Analyzer - Elton's section. My functions work on Match objects (created by Sean's load_matches) and produce the win/draw/loss counts and percentages that Samuel's build_team_summary combines into a team summary.##
 
 
-from loader import Match
+import importlib.util
+
+# Import Sean's Match class from his Python file
+spec = importlib.util.spec_from_file_location(
+    "sean_project",
+    "Sean COMP_1110 project 1.py"
+)
+
+sean_project = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(sean_project)
+
+Match = sean_project.Match
 
 
 VALID_VENUES = ('Home', 'Away')
@@ -40,7 +51,6 @@ def get_match_result(match, venue):
 
     if goals_for > goals_against:
         return 'W'
-
     elif goals_for < goals_against:
         return 'L'
 
@@ -64,10 +74,8 @@ def count_outcomes(team_matches, venue):
 
         if result == 'W':
             outcomes['wins'] += 1
-
         elif result == 'D':
             outcomes['draws'] += 1
-
         else:
             outcomes['losses'] += 1
 
