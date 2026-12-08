@@ -5,7 +5,7 @@ objects only contain goals, the other statistics will display as N/A.
 For full statistics, Match.stats stores values keyed by (venue, field).
 """
 
-from elton import (
+from project import (
     VALID_VENUES,
     calculate_outcome_percentages,
     count_outcomes,
