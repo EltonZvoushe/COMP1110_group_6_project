@@ -1,4 +1,4 @@
-
+#my code reads the season CSV and creates a match object for each game, matches the users input to a team in the dataset while ignoring capitalization and extra spaces, and checks that the selected teams are different and have matches in the home or away role
 
 import csv
 
