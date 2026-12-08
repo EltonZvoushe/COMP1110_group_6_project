@@ -4,6 +4,33 @@ import csv
 
 FILE = "E0.csv"
 
+class Match:
+    """Represents one Premier League match."""
+
+    def __init__(self, home_team, away_team, home_goals, away_goals):
+        self.home_team = home_team
+        self.away_team = away_team
+        self.home_goals = home_goals
+        self.away_goals = away_goals
+
+
+def load_matches(filename):
+    """Load CSV rows and convert them into Match objects."""
+
+    rows = load_rows(filename)
+    matches = []
+
+    for row in rows:
+        match = Match(
+            row['HomeTeam'],
+            row['AwayTeam'],
+            int(row['FTHG']),
+            int(row['FTAG'])
+        )
+        matches.append(match)
+
+    return matches
+
 
 def norm(text):
     return " ".join(text.strip().split()).lower()
